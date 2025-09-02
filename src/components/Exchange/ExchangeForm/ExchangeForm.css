@@ -1,0 +1,349 @@
+/* Форма обмена */
+.exchange-form {
+    background: white;
+    border-radius: 16px;
+    padding: 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+    animation: fadeIn 0.4s ease-out;
+    width: 100%;
+  }
+  
+  .exchange-field {
+    margin-bottom: 20px;
+  }
+  
+  .exchange-field label {
+    display: block;
+    font-size: 14px;
+    color: #666;
+    margin-bottom: 8px;
+    font-weight: 500;
+  }
+  
+  .input-group {
+    display: flex;
+    align-items: center;
+    background: #f8f9fa;
+    border-radius: 12px;
+    padding: 4px 4px 4px 16px;
+    border: 2px solid transparent;
+    transition: border-color 0.3s;
+    width: 100%;
+  }
+  
+  .input-group:focus-within {
+    border-color: #4A90E2;
+  }
+  
+  .input-group input {
+    flex: 1;
+    border: none;
+    background: none;
+    font-size: 18px;
+    font-weight: 600;
+    padding: 12px 0;
+    outline: none;
+    width: 100%;
+  }
+  
+  .currency-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: #4A90E2;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 12px 16px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    flex-shrink: 0;
+  }
+  
+  .currency-btn:hover {
+    background: #357ABD;
+  }
+  
+  .currency-icon {
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    font-size: 12px;
+  }
+  
+  .currency-icon.usdt {
+    background: #26A17B;
+    color: white;
+  }
+  
+  .currency-icon.uzs {
+    background: #00B4D8;
+    color: white;
+  }
+  
+  /* Способ оплаты */
+  .payment-method {
+    margin-bottom: 24px;
+  }
+  
+  /* Кнопка обмена */
+  .exchange-btn {
+    width: 100%;
+    background: linear-gradient(135deg, #4A90E2 0%, #357ABD 100%);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    padding: 16px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  
+  .exchange-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 16px rgba(74, 144, 226, 0.4);
+  }
+  
+  .exchange-btn:active {
+    transform: translateY(0);
+  }
+  
+  /* Мобильная адаптация */
+  @media (max-width: 768px) {
+    .exchange-form {
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+    
+    .exchange-field {
+      margin-bottom: 16px;
+    }
+    
+    .input-group {
+      padding: 3px 3px 3px 12px;
+    }
+    
+    .input-group input {
+      font-size: 16px;
+      padding: 10px 0;
+    }
+    
+    .currency-btn {
+      padding: 10px 12px;
+      font-size: 13px;
+    }
+    
+    .exchange-btn {
+      padding: 14px;
+      font-size: 15px;
+    }
+    
+    .payment-method {
+      margin-bottom: 20px;
+    }
+  }
+  
+  /* Очень маленькие экраны */
+  @media (max-width: 360px) {
+    .exchange-form {
+      padding: 12px;
+      border-radius: 8px;
+    }
+    
+    .input-group {
+      padding: 2px 2px 2px 8px;
+      border-radius: 8px;
+    }
+    
+    .input-group input {
+      font-size: 15px;
+      padding: 8px 0;
+    }
+    
+    .currency-btn {
+      padding: 8px 10px;
+      font-size: 12px;
+      border-radius: 6px;
+    }
+    
+    .exchange-btn {
+      padding: 12px;
+      font-size: 14px;
+      border-radius: 8px;
+    }
+  }
+  
+  /* Анимация появления */
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }/* Форма обмена */
+  .exchange-form {
+    background: white;
+    border-radius: 16px;
+    padding: 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+    animation: fadeIn 0.4s ease-out;
+  }
+  
+  .exchange-field {
+    margin-bottom: 20px;
+  }
+  
+  .exchange-field label {
+    display: block;
+    font-size: 14px;
+    color: #666;
+    margin-bottom: 8px;
+    font-weight: 500;
+  }
+  
+  .input-group {
+    display: flex;
+    align-items: center;
+    background: #f8f9fa;
+    border-radius: 12px;
+    padding: 4px 4px 4px 16px;
+    border: 2px solid transparent;
+    transition: border-color 0.3s;
+  }
+  
+  .input-group:focus-within {
+    border-color: #4A90E2;
+  }
+  
+  .input-group input {
+    flex: 1;
+    border: none;
+    background: none;
+    font-size: 18px;
+    font-weight: 600;
+    padding: 12px 0;
+    outline: none;
+  }
+  
+  .currency-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: #4A90E2;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 12px 16px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s;
+  }
+  
+  .currency-btn:hover {
+    background: #357ABD;
+  }
+  
+  .currency-icon {
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    font-size: 12px;
+  }
+  
+  .currency-icon.usdt {
+    background: #26A17B;
+    color: white;
+  }
+  
+  .currency-icon.uzs {
+    background: #00B4D8;
+    color: white;
+  }
+  
+  /* Способ оплаты */
+  .payment-method {
+    margin-bottom: 24px;
+  }
+  
+  .select-group {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: #f8f9fa;
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 8px;
+    border: 2px solid transparent;
+    transition: border-color 0.3s;
+  }
+  
+  .select-group:focus-within {
+    border-color: #4A90E2;
+  }
+  
+  .payment-icon {
+    font-size: 20px;
+  }
+  
+  .select-group select {
+    flex: 1;
+    border: none;
+    background: none;
+    font-size: 16px;
+    font-weight: 500;
+    outline: none;
+    cursor: pointer;
+  }
+  
+  .payment-method small {
+    color: #999;
+    font-size: 12px;
+    margin-left: 16px;
+  }
+  
+  /* Кнопка обмена */
+  .exchange-btn {
+    width: 100%;
+    background: linear-gradient(135deg, #4A90E2 0%, #357ABD 100%);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    padding: 16px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  
+  .exchange-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 16px rgba(74, 144, 226, 0.4);
+  }
+  
+  .exchange-btn:active {
+    transform: translateY(0);
+  }
+  
+  /* Анимация появления */
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }

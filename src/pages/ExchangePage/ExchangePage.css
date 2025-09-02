@@ -1,0 +1,157 @@
+/* Страница обмена */
+.exchange-page {
+    max-width: 100%;
+  }
+  
+  .exchange-tabs {
+    display: flex;
+    background: white;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  }
+  
+  /* Страница обмена */
+  .exchange-page {
+    max-width: 100%;
+    width: 100%;
+  }
+  
+  .exchange-tabs {
+    display: flex;
+    background: white;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    width: 100%;
+  }
+  
+  .tab-btn {
+    flex: 1;
+    padding: 16px;
+    background: white;
+    border: none;
+    font-size: 16px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s;
+    color: #666;
+  }
+  
+  .tab-btn.active {
+    background: #4A90E2;
+    color: white;
+  }
+  
+  .tab-btn:hover:not(.active) {
+    background: #f8f9fa;
+  }
+  
+  /* Информация о курсах */
+  .rates-info {
+    background: white;
+    border-radius: 12px;
+    padding: 16px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    animation: fadeIn 0.4s ease-out;
+    width: 100%;
+  }
+  
+  .rate-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 0;
+    font-size: 14px;
+    font-weight: 500;
+  }
+  
+  .rate-item:not(:last-child) {
+    border-bottom: 1px solid #f0f0f0;
+    margin-bottom: 8px;
+    padding-bottom: 12px;
+  }
+  
+  .currency-icon {
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    font-size: 12px;
+    margin-right: 8px;
+  }
+  
+  .currency-icon.usdt {
+    background: #26A17B;
+    color: white;
+  }
+  
+  .currency-icon.uzs {
+    background: #00B4D8;
+    color: white;
+  }
+  
+  /* Мобильная адаптация */
+  @media (max-width: 768px) {
+    .exchange-tabs {
+      border-radius: 8px;
+      margin-bottom: 16px;
+    }
+    
+    .tab-btn {
+      padding: 14px;
+      font-size: 15px;
+    }
+    
+    .rates-info {
+      border-radius: 8px;
+      padding: 14px;
+    }
+    
+    .rate-item {
+      font-size: 13px;
+    }
+  }
+  
+  /* Очень маленькие экраны */
+  @media (max-width: 360px) {
+    .exchange-tabs {
+      border-radius: 6px;
+      margin-bottom: 12px;
+    }
+    
+    .tab-btn {
+      padding: 12px;
+      font-size: 14px;
+    }
+    
+    .rates-info {
+      border-radius: 6px;
+      padding: 12px;
+    }
+    
+    .rate-item {
+      padding: 6px 0;
+      font-size: 12px;
+    }
+    
+    .currency-icon {
+      width: 14px;
+      height: 14px;
+      margin-right: 6px;
+    }
+  }
+  
+  /* Анимация появления */
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }

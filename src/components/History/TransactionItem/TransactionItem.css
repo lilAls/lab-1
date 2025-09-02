@@ -1,0 +1,67 @@
+.transaction-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 20px;
+    border-bottom: 1px solid #f0f0f0;
+    transition: background-color 0.2s;
+  }
+  
+  .transaction-item:last-child {
+    border-bottom: none;
+  }
+  
+  .transaction-item:hover {
+    background-color: #f8f9fa;
+  }
+  
+  .tx-info {
+    flex: 1;
+  }
+  
+  .tx-type {
+    font-size: 15px;
+    font-weight: 500;
+    color: #333;
+    margin-bottom: 4px;
+  }
+  
+  .tx-date {
+    font-size: 12px;
+    color: #999;
+  }
+  
+  .tx-amount {
+    text-align: right;
+  }
+  
+  .amount {
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 4px;
+  }
+  
+  .amount.positive {
+    color: #28a745;
+  }
+  
+  .amount.negative {
+    color: #dc3545;
+  }
+  
+  .tx-status {
+    font-size: 12px;
+    color: #999;
+  }
+  
+  .tx-status.success {
+    color: #28a745;
+  }
+  
+  .tx-status.processing {
+    color: #ffc107;
+  }
+  
+  .tx-status.error {
+    color: #dc3545;
+  }

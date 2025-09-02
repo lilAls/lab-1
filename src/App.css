@@ -1,0 +1,755 @@
+/* Основные стили приложения T-Crypto - Мобильная версия с закрепленным заголовком */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+  overflow-x: hidden;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+  background-color: #f5f5f5 !important; /* Принудительно светлый фон */
+  color: #333 !important; /* Принудительно темный текст */
+  line-height: 1.4;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.app {
+  width: 100%;
+  max-width: 100vw;
+  margin: 0;
+  background: #f5f5f5 !important; /* Принудительно светлый фон */
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+/* Основной контент с правильным отступом для закрепленного заголовка */
+.main-content {
+  flex: 1;
+  padding: 20px 16px 80px;
+  padding-top: 96px; /* 76px высота хедера + 20px отступ */
+  overflow-y: auto;
+  width: 100%;
+  background: #f5f5f5 !important; /* Принудительно светлый фон */
+  min-height: calc(100vh - 76px - 60px); /* Полная высота минус хедер и навигация */
+}
+
+/* Экран загрузки */
+.loading-screen {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #4A90E2 0%, #357ABD 100%) !important;
+  color: white !important;
+  text-align: center;
+  padding: 20px;
+  width: 100%;
+}
+
+.loading-logo {
+  font-size: 32px;
+  font-weight: bold;
+  margin-bottom: 32px;
+  letter-spacing: -1px;
+  color: white !important;
+}
+
+.loading-spinner {
+  width: 40px;
+  height: 40px;
+  border: 3px solid rgba(255, 255, 255, 0.3);
+  border-top: 3px solid white;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin-bottom: 16px;
+}
+
+.loading-screen p {
+  font-size: 16px;
+  opacity: 0.9;
+  color: white !important;
+}
+
+/* Переопределяем Telegram CSS переменные для светлой темы */
+:root {
+  --tg-theme-bg-color: #f5f5f5 !important;
+  --tg-theme-text-color: #333333 !important;
+  --tg-theme-hint-color: #999999 !important;
+  --tg-theme-link-color: #4A90E2 !important;
+  --tg-theme-button-color: #4A90E2 !important;
+  --tg-theme-button-text-color: #ffffff !important;
+  --tg-theme-secondary-bg-color: #ffffff !important;
+}
+
+/* Принудительно отключаем темную тему */
+html[data-theme="dark"],
+body[data-theme="dark"],
+.dark-theme {
+  --tg-theme-bg-color: #f5f5f5 !important;
+  --tg-theme-text-color: #333333 !important;
+  --tg-theme-hint-color: #999999 !important;
+  --tg-theme-link-color: #4A90E2 !important;
+  --tg-theme-button-color: #4A90E2 !important;
+  --tg-theme-button-text-color: #ffffff !important;
+  --tg-theme-secondary-bg-color: #ffffff !important;
+}
+
+/* Принудительно светлые цвета для всех элементов */
+* {
+  color: inherit;
+}
+
+/* Мобильная адаптация */
+@media (max-width: 768px) {
+  .app {
+    max-width: 100vw;
+    width: 100vw;
+  }
+  
+  .main-content {
+    padding: 16px 12px 80px;
+    padding-top: 80px; /* 64px высота хедера + 16px отступ */
+    min-height: calc(100vh - 64px - 56px); /* Для мобильных */
+  }
+}
+
+/* Очень маленькие экраны */
+@media (max-width: 360px) {
+  .main-content {
+    padding: 12px 8px 80px;
+    padding-top: 70px; /* 58px высота хедера + 12px отступ */
+    min-height: calc(100vh - 58px - 52px); /* Для маленьких экранов */
+  }
+}
+
+/* Большие мобильные устройства */
+@media (min-width: 769px) and (max-width: 1024px) {
+  .app {
+    max-width: 500px;
+    margin: 0 auto;
+    border-left: 1px solid #e0e0e0;
+    border-right: 1px solid #e0e0e0;
+  }
+}
+
+/* Десктоп (только для разработки) */
+@media (min-width: 1025px) {
+  .app {
+    max-width: 400px;
+    margin: 0 auto;
+    border-left: 1px solid #e0e0e0;
+    border-right: 1px solid #e0e0e0;
+  }
+}
+
+/* Стили для безопасной зоны с учетом закрепленного заголовка */
+@supports (padding: max(0px)) {
+  .main-content {
+    padding-top: calc(96px + max(0px, env(safe-area-inset-top)));
+  }
+  
+  @media (max-width: 768px) {
+    .main-content {
+      padding-top: calc(80px + max(0px, env(safe-area-inset-top)));
+    }
+  }
+  
+  @media (max-width: 360px) {
+    .main-content {
+      padding-top: calc(70px + max(0px, env(safe-area-inset-top)));
+    }
+  }
+}
+
+/* Анимации */
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Утилитарные классы */
+.text-center {
+  text-align: center;
+}
+
+.text-muted {
+  color: #999 !important;
+}
+
+.mb-10 {
+  margin-bottom: 10px;
+}
+
+.mb-20 {
+  margin-bottom: 20px;
+}
+
+.p-16 {
+  padding: 16px;
+}
+
+/* Скрытие полосы прокрутки */
+.main-content::-webkit-scrollbar {
+  width: 0px;
+  background: transparent;
+}
+
+.main-content {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+/* Отключение выделения и зума */
+* {
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+}
+
+input, textarea, select {
+  -webkit-user-select: text;
+  -moz-user-select: text;
+  -ms-user-select: text;
+  user-select: text;
+}
+
+/* Предотвращение зума на input */
+input, select, textarea {
+  font-size: 16px !important;
+}
+
+/* Экран загрузки */
+.loading-screen {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #4A90E2 0%, #357ABD 100%) !important;
+  color: white !important;
+  text-align: center;
+  padding: 20px;
+  width: 100%;
+}
+
+.loading-logo {
+  font-size: 32px;
+  font-weight: bold;
+  margin-bottom: 32px;
+  letter-spacing: -1px;
+  color: white !important;
+}
+
+.loading-spinner {
+  width: 40px;
+  height: 40px;
+  border: 3px solid rgba(255, 255, 255, 0.3);
+  border-top: 3px solid white;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin-bottom: 16px;
+}
+
+.loading-screen p {
+  font-size: 16px;
+  opacity: 0.9;
+  color: white !important;
+}
+
+/* Переопределяем Telegram CSS переменные для светлой темы */
+:root {
+  --tg-theme-bg-color: #f5f5f5 !important;
+  --tg-theme-text-color: #333333 !important;
+  --tg-theme-hint-color: #999999 !important;
+  --tg-theme-link-color: #4A90E2 !important;
+  --tg-theme-button-color: #4A90E2 !important;
+  --tg-theme-button-text-color: #ffffff !important;
+  --tg-theme-secondary-bg-color: #ffffff !important;
+}
+
+/* Принудительно отключаем темную тему */
+html[data-theme="dark"],
+body[data-theme="dark"],
+.dark-theme {
+  --tg-theme-bg-color: #f5f5f5 !important;
+  --tg-theme-text-color: #333333 !important;
+  --tg-theme-hint-color: #999999 !important;
+  --tg-theme-link-color: #4A90E2 !important;
+  --tg-theme-button-color: #4A90E2 !important;
+  --tg-theme-button-text-color: #ffffff !important;
+  --tg-theme-secondary-bg-color: #ffffff !important;
+}
+
+/* Принудительно светлые цвета для всех элементов */
+* {
+  color: inherit;
+}
+
+/* Мобильная адаптация */
+@media (max-width: 768px) {
+  .app {
+    max-width: 100vw;
+    width: 100vw;
+  }
+  
+  .main-content {
+    padding: 16px 12px 80px;
+    padding-top: 65px; /* Уменьшенный отступ для мобильных */
+  }
+}
+
+/* Очень маленькие экраны */
+@media (max-width: 360px) {
+  .main-content {
+    padding: 12px 8px 80px;
+    padding-top: 60px; /* Еще меньший отступ */
+  }
+}
+
+/* Большие мобильные устройства */
+@media (min-width: 769px) and (max-width: 1024px) {
+  .app {
+    max-width: 500px;
+    margin: 0 auto;
+    border-left: 1px solid #e0e0e0;
+    border-right: 1px solid #e0e0e0;
+  }
+}
+
+/* Десктоп (только для разработки) */
+@media (min-width: 1025px) {
+  .app {
+    max-width: 400px;
+    margin: 0 auto;
+    border-left: 1px solid #e0e0e0;
+    border-right: 1px solid #e0e0e0;
+  }
+}
+
+/* Стили для безопасной зоны с учетом закрепленного заголовка */
+@supports (padding: max(0px)) {
+  .main-content {
+    padding-top: calc(80px + max(0px, env(safe-area-inset-top)));
+  }
+  
+  @media (max-width: 768px) {
+    .main-content {
+      padding-top: calc(65px + max(0px, env(safe-area-inset-top)));
+    }
+  }
+  
+  @media (max-width: 360px) {
+    .main-content {
+      padding-top: calc(60px + max(0px, env(safe-area-inset-top)));
+    }
+  }
+}
+
+/* Анимации */
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Утилитарные классы */
+.text-center {
+  text-align: center;
+}
+
+.text-muted {
+  color: #999 !important;
+}
+
+.mb-10 {
+  margin-bottom: 10px;
+}
+
+.mb-20 {
+  margin-bottom: 20px;
+}
+
+.p-16 {
+  padding: 16px;
+}
+
+/* Скрытие полосы прокрутки */
+.main-content::-webkit-scrollbar {
+  width: 0px;
+  background: transparent;
+}
+
+.main-content {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+/* Отключение выделения и зума */
+* {
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+}
+
+input, textarea, select {
+  -webkit-user-select: text;
+  -moz-user-select: text;
+  -ms-user-select: text;
+  user-select: text;
+}
+
+/* Предотвращение зума на input */
+input, select, textarea {
+  font-size: 16px !important;
+}
+
+/* Экран загрузки */
+.loading-screen {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #4A90E2 0%, #357ABD 100%) !important;
+  color: white !important;
+  text-align: center;
+  padding: 20px;
+  width: 100%;
+}
+
+.loading-logo {
+  font-size: 32px;
+  font-weight: bold;
+  margin-bottom: 32px;
+  letter-spacing: -1px;
+  color: white !important;
+}
+
+.loading-spinner {
+  width: 40px;
+  height: 40px;
+  border: 3px solid rgba(255, 255, 255, 0.3);
+  border-top: 3px solid white;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin-bottom: 16px;
+}
+
+.loading-screen p {
+  font-size: 16px;
+  opacity: 0.9;
+  color: white !important;
+}
+
+/* Переопределяем Telegram CSS переменные для светлой темы */
+:root {
+  --tg-theme-bg-color: #f5f5f5 !important;
+  --tg-theme-text-color: #333333 !important;
+  --tg-theme-hint-color: #999999 !important;
+  --tg-theme-link-color: #4A90E2 !important;
+  --tg-theme-button-color: #4A90E2 !important;
+  --tg-theme-button-text-color: #ffffff !important;
+  --tg-theme-secondary-bg-color: #ffffff !important;
+}
+
+/* Принудительно отключаем темную тему */
+html[data-theme="dark"],
+body[data-theme="dark"],
+.dark-theme {
+  --tg-theme-bg-color: #f5f5f5 !important;
+  --tg-theme-text-color: #333333 !important;
+  --tg-theme-hint-color: #999999 !important;
+  --tg-theme-link-color: #4A90E2 !important;
+  --tg-theme-button-color: #4A90E2 !important;
+  --tg-theme-button-text-color: #ffffff !important;
+  --tg-theme-secondary-bg-color: #ffffff !important;
+}
+
+/* Принудительно светлые цвета для всех элементов */
+* {
+  color: inherit;
+}
+
+/* Мобильная адаптация */
+@media (max-width: 768px) {
+  .app {
+    max-width: 100vw;
+    width: 100vw;
+  }
+  
+  .main-content {
+    padding: 16px 12px 80px;
+  }
+}
+
+/* Очень маленькие экраны */
+@media (max-width: 360px) {
+  .main-content {
+    padding: 12px 8px 80px;
+  }
+}
+
+/* Большие мобильные устройства */
+@media (min-width: 769px) and (max-width: 1024px) {
+  .app {
+    max-width: 500px;
+    margin: 0 auto;
+    border-left: 1px solid #e0e0e0;
+    border-right: 1px solid #e0e0e0;
+  }
+}
+
+/* Десктоп (только для разработки) */
+@media (min-width: 1025px) {
+  .app {
+    max-width: 400px;
+    margin: 0 auto;
+    border-left: 1px solid #e0e0e0;
+    border-right: 1px solid #e0e0e0;
+  }
+}
+
+/* Анимации */
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Утилитарные классы */
+.text-center {
+  text-align: center;
+}
+
+.text-muted {
+  color: #999 !important;
+}
+
+.mb-10 {
+  margin-bottom: 10px;
+}
+
+.mb-20 {
+  margin-bottom: 20px;
+}
+
+.p-16 {
+  padding: 16px;
+}
+
+/* Скрытие полосы прокрутки */
+.main-content::-webkit-scrollbar {
+  width: 0px;
+  background: transparent;
+}
+
+.main-content {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+/* Стили для безопасной зоны (iOS) */
+@supports (padding: max(0px)) {
+  .app {
+    padding-left: max(0px, env(safe-area-inset-left));
+    padding-right: max(0px, env(safe-area-inset-right));
+    padding-bottom: max(0px, env(safe-area-inset-bottom));
+  }
+}
+
+/* Отключение выделения и зума */
+* {
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+}
+
+input, textarea, select {
+  -webkit-user-select: text;
+  -moz-user-select: text;
+  -ms-user-select: text;
+  user-select: text;
+}
+
+/* Предотвращение зума на input */
+input, select, textarea {
+  font-size: 16px !important;
+}
+
+/* Мобильная адаптация */
+@media (max-width: 768px) {
+  .app {
+    max-width: 100vw;
+    width: 100vw;
+  }
+  
+  .main-content {
+    padding: 16px 12px 80px;
+  }
+}
+
+/* Очень маленькие экраны */
+@media (max-width: 360px) {
+  .main-content {
+    padding: 12px 8px 80px;
+  }
+}
+
+/* Большие мобильные устройства */
+@media (min-width: 769px) and (max-width: 1024px) {
+  .app {
+    max-width: 500px;
+    margin: 0 auto;
+    border-left: 1px solid #e0e0e0;
+    border-right: 1px solid #e0e0e0;
+  }
+}
+
+/* Десктоп (только для разработки) */
+@media (min-width: 1025px) {
+  .app {
+    max-width: 400px;
+    margin: 0 auto;
+    border-left: 1px solid #e0e0e0;
+    border-right: 1px solid #e0e0e0;
+  }
+}
+
+/* Анимации */
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Утилитарные классы */
+.text-center {
+  text-align: center;
+}
+
+.text-muted {
+  color: #999;
+}
+
+.mb-10 {
+  margin-bottom: 10px;
+}
+
+.mb-20 {
+  margin-bottom: 20px;
+}
+
+.p-16 {
+  padding: 16px;
+}
+
+/* Скрытие полосы прокрутки */
+.main-content::-webkit-scrollbar {
+  width: 0px;
+  background: transparent;
+}
+
+.main-content {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+/* Стили для безопасной зоны (iOS) */
+@supports (padding: max(0px)) {
+  .app {
+    padding-left: max(0px, env(safe-area-inset-left));
+    padding-right: max(0px, env(safe-area-inset-right));
+    padding-bottom: max(0px, env(safe-area-inset-bottom));
+  }
+}
+
+/* Отключение выделения и зума */
+* {
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+}
+
+input, textarea, select {
+  -webkit-user-select: text;
+  -moz-user-select: text;
+  -ms-user-select: text;
+  user-select: text;
+}
+
+/* Предотвращение зума на input */
+input, select, textarea {
+  font-size: 16px !important;
+}
+
+/* Темная тема */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --tg-theme-bg-color: #17212b;
+    --tg-theme-text-color: #ffffff;
+  }
+}
